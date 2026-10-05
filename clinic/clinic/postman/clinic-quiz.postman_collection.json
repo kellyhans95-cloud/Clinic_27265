@@ -1,0 +1,368 @@
+{
+  "info": {
+    "_postman_id": "20d14090-701c-4b11-b325-c8d349d8c8f7",
+    "name": "clinic-quiz.postman_collection.json",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58384326",
+    "_collection_link": "https://go.postman.co/collection/58384326-20d14090-701c-4b11-b325-c8d349d8c8f7?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "localhost:8082/api/patients/by-last-name",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"cardiology\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8082/api/appointments/between?start=2026-10-01&end=2026-10-31",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "api",
+            "appointments",
+            "between"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "2026-10-01"
+            },
+            {
+              "key": "end",
+              "value": "2026-10-31"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "localhost:8082 /api/appointments/by-status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8082 /api/appointments/by-status?status=SCHEDULED",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082 ",
+          "path": [
+            "api",
+            "appointments",
+            "by-status"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "SCHEDULED"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "localhost:8082/api/appointments/between",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "localhost:8082/api/appointments/between?start=2026-10-01&end=2026-10-31",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "api",
+            "appointments",
+            "between"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "2026-10-01"
+            },
+            {
+              "key": "end",
+              "value": "2026-10-31"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "localhost:8082 /api/doctors/by-specialization",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "localhost:8082 /api/doctors/by-specialization?name=cardiology",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082 ",
+          "path": [
+            "api",
+            "doctors",
+            "by-specialization"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "cardiology"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "localhost:8082 /api/doctors/without-office",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "localhost:8082 /api/doctors/without-office",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082 ",
+          "path": [
+            "api",
+            "doctors",
+            "without-office"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "localhost:8082 /api/specializations/unused",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "localhost:8082 /api/specializations/unused",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082 ",
+          "path": [
+            "api",
+            "specializations",
+            "unused"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "localhost:8082/api/patients/of-doctor/b949923e-eb10-4e9f-ab86-84161f34371a",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "localhost:8082/api/patients/of-doctor/b949923e-eb10-4e9f-ab86-84161f34371a",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "api",
+            "patients",
+            "of-doctor",
+            "b949923e-eb10-4e9f-ab86-84161f34371a"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "localhost:8082/api/appointments/stats/by-status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "localhost:8082/api/appointments/stats/by-status",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "api",
+            "appointments",
+            "stats",
+            "by-status"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "localhost:8082/api/patients/frequent",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "localhost:8082/api/patients/frequent?min=3",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "api",
+            "patients",
+            "frequent"
+          ],
+          "query": [
+            {
+              "key": "min",
+              "value": "3"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "localhost:8082/api/offices/busiest",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "localhost:8082/api/offices/busiest",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "api",
+            "offices",
+            "busiest"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "localhost:8082/api/appointments/cancel-day",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8082/api/appointments/cancel-day?doctorId=b949923e-eb10-4e9f-ab86-84161f34371a&date=2026-10-20",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "api",
+            "appointments",
+            "cancel-day"
+          ],
+          "query": [
+            {
+              "key": "doctorId",
+              "value": "b949923e-eb10-4e9f-ab86-84161f34371a"
+            },
+            {
+              "key": "date",
+              "value": "2026-10-20"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "localhost:8082/api/appointments/page",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "localhost:8082/api/appointments/page?page=0&size=5&sort=appointmentDate,desc",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "api",
+            "appointments",
+            "page"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "size",
+              "value": "5"
+            },
+            {
+              "key": "sort",
+              "value": "appointmentDate,desc"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "localhost:8082/api/appointments/cancelled-before",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "localhost:8082/api/appointments/cancelled-before?date=2026-10-15",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "api",
+            "appointments",
+            "cancelled-before"
+          ],
+          "query": [
+            {
+              "key": "date",
+              "value": "2026-10-15"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
