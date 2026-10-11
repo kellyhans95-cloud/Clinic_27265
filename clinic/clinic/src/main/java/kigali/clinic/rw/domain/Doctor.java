@@ -15,6 +15,7 @@ import jakarta.persistence.ManyToMany;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.JoinTable;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
@@ -41,7 +42,12 @@ public class Doctor {
     @JsonManagedReference(value = "doctor-office")
     private Office office;
 
-    @ManyToMany (mappedBy = "doctors")
+    @ManyToMany 
+    @JoinTable(
+        name = "doctor_specialization",
+        joinColumns = @JoinColumn(name = "doctor_id"),
+        inverseJoinColumns = @JoinColumn(name = "specialization_id")
+    )
     @JsonIgnoreProperties ("doctors")
     private List<Specialization> specializations = new ArrayList<>();
 
