@@ -15,7 +15,7 @@ import kigali.clinic.rw.domain.Patient;
 @Repository
 public interface PatientRepository extends JpaRepository<Patient, UUID> {
     Optional<Patient> findByFirstNameAndLastNameAndDateOfBirth(String firstName, String lastName, Date dateOfBirth);
-    Optional<Patient> findBySsn(String ssn);
+    Optional<Patient> findBySsNumber(String ssNumber);
 
     List<Patient> findByLastNameIgnoreCaseOrderByFirstNameAsc(String lastName);
 

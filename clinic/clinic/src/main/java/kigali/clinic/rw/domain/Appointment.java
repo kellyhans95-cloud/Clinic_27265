@@ -14,8 +14,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
-import com.fasterxml.jackson.annotation.JsonManagedReference;
-import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @Entity 
 @Table (name="appointment")
@@ -37,12 +36,12 @@ public class Appointment {
 
     @ManyToOne 
     @JoinColumn (name="patient_id")
-    @JsonBackReference(value = "patient-appointments")
+    @JsonIgnoreProperties("appointments")
     private Patient patient;
 
     @ManyToOne 
     @JoinColumn (name="doctor_id")
-    @JsonBackReference(value = "doctor-appointments")
+    @JsonIgnoreProperties({"appointments", "specializations", "office"})
     private Doctor doctor;
 
     public Date getAppointmentDate() {

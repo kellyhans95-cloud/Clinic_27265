@@ -43,16 +43,52 @@ public class AppointmentController {
                                              @RequestParam String doctorFirstName,
                                              @RequestParam String doctorLastName) {
         String returnedMessage = appointmentService.saveAppointment(appointment, ssn, doctorFirstName, doctorLastName);
-        if ("Doctor is already booked on that date".equals(returnedMessage)) {
+        if ("Appointment date cannot be in the past".equals(returnedMessage)) {
+            return new ResponseEntity<>(returnedMessage, HttpStatus.BAD_REQUEST);
+        } else if ("Doctor is already booked on that date".equals(returnedMessage)) {
             return new ResponseEntity<>(returnedMessage, HttpStatus.CONFLICT);
+        } else {
+            return new ResponseEntity<>(returnedMessage, HttpStatus.CREATED);
         }
-        return new ResponseEntity<>(returnedMessage, HttpStatus.CREATED);
     }
 
     @DeleteMapping(value = "/{id}")
     public ResponseEntity<?> deleteOneAppointment(@PathVariable UUID id) {
         String returnedMessage = appointmentService.deleteOneAppointment(id);
+        if ("That appointment has prescriptions, delete them first".equals(returnedMessage)) {
+            return new ResponseEntity<>(returnedMessage, HttpStatus.CONFLICT);
+        }
         return new ResponseEntity<>(returnedMessage, HttpStatus.OK);
+    }
+
+    @PatchMapping(value = "/{id}/status")
+    public ResponseEntity<?> updateAppointmentStatus(@PathVariable UUID id,
+                                                     @RequestParam AppointmentStatus status) {
+        String returnedMessage = appointmentService.updateAppointmentStatus(id, status);
+        if ("The appointment with that id does not exist".equals(returnedMessage)) {
+            return new ResponseEntity<>(returnedMessage, HttpStatus.NOT_FOUND);
+        } else if (returnedMessage.startsWith("Cannot change status from")) {
+            return new ResponseEntity<>(returnedMessage, HttpStatus.BAD_REQUEST);
+        } else {
+            return new ResponseEntity<>(returnedMessage, HttpStatus.OK);
+        }
+    }
+
+    @PatchMapping(value = "/{id}/reschedule")
+    public ResponseEntity<?> rescheduleAppointment(@PathVariable UUID id, @RequestParam String newDate) {
+        Date sqlDate = Date.valueOf(LocalDate.parse(newDate));
+        String returnedMessage = appointmentService.rescheduleAppointment(id, sqlDate);
+        if ("The appointment with that id does not exist".equals(returnedMessage)) {
+            return new ResponseEntity<>(returnedMessage, HttpStatus.NOT_FOUND);
+        } else if ("A COMPLETED appointment cannot be rescheduled".equals(returnedMessage)
+                || "A CANCELLED appointment cannot be rescheduled".equals(returnedMessage)
+                || "Appointment date cannot be in the past".equals(returnedMessage)) {
+            return new ResponseEntity<>(returnedMessage, HttpStatus.BAD_REQUEST);
+        } else if ("Doctor is already booked on that date".equals(returnedMessage)) {
+            return new ResponseEntity<>(returnedMessage, HttpStatus.CONFLICT);
+        } else {
+            return new ResponseEntity<>(returnedMessage, HttpStatus.OK);
+        }
     }
 
     @PutMapping(value = "/{id}")

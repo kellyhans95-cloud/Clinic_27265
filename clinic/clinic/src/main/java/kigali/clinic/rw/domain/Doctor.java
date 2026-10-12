@@ -52,7 +52,7 @@ public class Doctor {
     private List<Specialization> specializations = new ArrayList<>();
 
     @OneToMany (mappedBy = "doctor")
-    @JsonManagedReference(value = "doctor-appointments")
+    @JsonIgnoreProperties("doctor")
     private List<Appointment> appointments = new ArrayList<>();
 
     public UUID getId() {

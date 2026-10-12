@@ -53,6 +53,23 @@ public class Specialization {
          this.id = id;
      }
 
+     @Override
+     public boolean equals(Object obj) {
+         if (this == obj) {
+             return true;
+         }
+         if (obj == null || getClass() != obj.getClass()) {
+             return false;
+         }
+         Specialization other = (Specialization) obj;
+         return id != null && id.equals(other.id);
+     }
+
+     @Override
+     public int hashCode() {
+         return getClass().hashCode();
+     }
+
 
 
 }

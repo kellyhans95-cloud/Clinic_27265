@@ -13,6 +13,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 
 
@@ -34,7 +35,8 @@ public class Patient {
     private Date dateOfBirth;
 
     @Column (name="ssn")
-    private String ssn;
+    @JsonAlias("ssn")
+    private String ssNumber;
 
     @OneToMany (mappedBy = "patient")
     @JsonBackReference(value = "patient-appointments")
@@ -80,12 +82,12 @@ public class Patient {
         this.appointments = appointments;
     }
 
-    public String getSsn() {
-        return ssn;
+    public String getSsNumber() {
+        return ssNumber;
     }
 
-    public void setSsn(String ssn) {
-        this.ssn = ssn;
+    public void setSsNumber(String ssNumber) {
+        this.ssNumber = ssNumber;
     }
 
     

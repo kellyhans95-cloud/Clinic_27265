@@ -1,6 +1,7 @@
 package kigali.clinic.rw.repository;
 
 import java.sql.Date;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -62,6 +63,17 @@ public interface AppointmentRepository extends JpaRepository<Appointment, UUID> 
     List<Appointment> findByAppointmentDateBetweenOrderByAppointmentDateAsc(Date start, Date end);
 
     boolean existsByDoctor_IdAndAppointmentDateAndStatusNot(UUID doctorId, Date appointmentDate, AppointmentStatus status);
+
+    boolean existsByDoctor_IdAndAppointmentDateAndStatusNotAndIdNot(UUID doctorId, Date appointmentDate, AppointmentStatus status, UUID id);
+
+    List<Appointment> findByDoctor_IdAndAppointmentDateAndStatusNot(UUID doctorId, Date appointmentDate, AppointmentStatus status);
+
+    List<Appointment> findByPatient_SsNumberAndAppointmentDateGreaterThanEqualAndStatusInOrderByAppointmentDateAsc(
+            String ssNumber, Date date, Collection<AppointmentStatus> statuses);
+
+    long countByAppointmentDate(Date appointmentDate);
+
+    long countByStatus(AppointmentStatus status);
 
     @Query("""
             SELECT a.status, COUNT(a)
