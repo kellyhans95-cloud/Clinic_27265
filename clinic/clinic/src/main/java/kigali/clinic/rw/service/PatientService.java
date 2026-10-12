@@ -1,5 +1,7 @@
 package kigali.clinic.rw.service;
 
+import java.sql.Date;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 import java.util.Optional;
@@ -7,7 +9,10 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import kigali.clinic.rw.domain.Appointment;
+import kigali.clinic.rw.domain.AppointmentStatus;
 import kigali.clinic.rw.domain.Patient;
+import kigali.clinic.rw.repository.AppointmentRepository;
 import kigali.clinic.rw.repository.DoctorRepository;
 import kigali.clinic.rw.repository.PatientRepository;
 
@@ -19,6 +24,9 @@ public class PatientService {
 
     @Autowired
     private DoctorRepository doctorRepo;
+
+    @Autowired
+    private AppointmentRepository appointmentRepo;
 
     public String savePatient(Patient patient) {
         Optional<Patient> getOnePatient = patientRepo.findByFirstNameAndLastNameAndDateOfBirth(
@@ -56,6 +64,9 @@ public class PatientService {
         if (updatedPatient.getDateOfBirth() != null) {
             patient.setDateOfBirth(updatedPatient.getDateOfBirth());
         }
+        if (updatedPatient.getSsNumber() != null) {
+            patient.setSsNumber(updatedPatient.getSsNumber());
+        }
         patientRepo.save(patient);
         return "Patient with this id " + patientId + " is updated successfully";
     }
@@ -81,5 +92,18 @@ public class PatientService {
 
     public List<Patient> getFrequentPatients(long min) {
         return patientRepo.findFrequentPatients(min);
+    }
+
+    public Object getUpcomingAppointments(String ssNumber) {
+        Optional<Patient> patientOpt = patientRepo.findBySsNumber(ssNumber);
+        if (patientOpt.isEmpty()) {
+            return "That patient with that ssnumber does not exist";
+        }
+        Date today = Date.valueOf(LocalDate.now());
+        List<AppointmentStatus> statuses = List.of(AppointmentStatus.SCHEDULED, AppointmentStatus.CONFIRMED);
+        List<Appointment> appointments = appointmentRepo
+                .findByPatient_SsNumberAndAppointmentDateGreaterThanEqualAndStatusInOrderByAppointmentDateAsc(
+                        ssNumber, today, statuses);
+        return appointments;
     }
 }
