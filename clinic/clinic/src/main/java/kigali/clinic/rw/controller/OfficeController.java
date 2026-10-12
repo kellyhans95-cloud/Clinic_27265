@@ -57,6 +57,11 @@ public class OfficeController {
         return new ResponseEntity<>(result, HttpStatus.OK);
     }
 
+    @GetMapping("/free")
+    public ResponseEntity<?> getFreeOffices() {
+        return new ResponseEntity<>(officeService.getFreeOffices(), HttpStatus.OK);
+    }
+
     @GetMapping(value = "/{id}")
     public ResponseEntity<?> getOneOffice(@PathVariable("id") UUID id) {
         Optional<Office> office = officeService.getOneOffice(id);

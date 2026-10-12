@@ -18,6 +18,7 @@ public interface DoctorRepository extends JpaRepository<Doctor, UUID> {
 
     Optional<Doctor> findByFirstNameAndLastNameAndDateOfBirth(String firstName, String lastName, Date dateOfBirth);
     boolean existsByOffice(Office office);
+    boolean existsByOfficeAndIdNot(Office office, UUID id);
     Optional<Doctor> findByFirstNameAndLastName(String firstName, String lastName);
 
     @Query("""
@@ -35,4 +36,24 @@ public interface DoctorRepository extends JpaRepository<Doctor, UUID> {
             ORDER BY d.lastName ASC
             """)
     List<Doctor> findDoctorsWithoutOffice();
+
+    @Query("""
+            SELECT d
+            FROM Doctor d
+            WHERE LOWER(d.firstName) LIKE LOWER(CONCAT('%', :name, '%'))
+            OR LOWER(d.lastName) LIKE LOWER(CONCAT('%', :name, '%'))
+            ORDER BY d.lastName
+            """)
+    List<Doctor> searchByName(@Param("name") String name);
+
+    @Query("""
+            SELECT d.firstName, d.lastName, COUNT(a)
+            FROM Appointment a
+            JOIN a.doctor d
+            WHERE a.status = kigali.clinic.rw.domain.AppointmentStatus.COMPLETED
+            AND a.appointmentDate BETWEEN :start AND :end
+            GROUP BY d.id, d.firstName, d.lastName
+            ORDER BY COUNT(a) DESC
+            """)
+    List<Object[]> findWorkload(@Param("start") Date start, @Param("end") Date end);
 }

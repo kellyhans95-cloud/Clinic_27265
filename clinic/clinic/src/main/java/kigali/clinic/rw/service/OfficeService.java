@@ -20,7 +20,6 @@ public class OfficeService {
 
    public String saveOffice(Office office){
 
-      // check if we don't have office with that office number
       Optional<Office> getOneOffice = officeRepo.findByOfficeNumber(office.getOfficeNumber());
       if(getOneOffice.isPresent()){
           return "Office with this number "+office.getOfficeNumber()+ " already exists";
@@ -79,6 +78,10 @@ public class OfficeService {
             return "No appointments yet";
         }
         return rows.get(0);
+    }
+
+    public List<Office> getFreeOffices() {
+        return officeRepo.findFreeOffices();
     }
 
 }
